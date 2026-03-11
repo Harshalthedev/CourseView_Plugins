@@ -1,0 +1,25 @@
+<div class="courseviewer-container" id="course-display-area">
+    {{#courses}}
+    <div class="cv-card shadow-sm">
+        <div class="cv-img-container">
+            {{! Using a simple check to ensure image exists }}
+            <img src="{{image}}" alt="{{fullname}}" class="cv-img" onerror="this.style.display='none'">
+        </div>
+        <div class="cv-body">
+            <h5>{{fullname}}</h5>
+            <div class="cv-content-pusher">
+                <div class="cv-text">{{{summary}}}</div>
+            </div>
+            <a href="{{viewurl}}" class="btn btn-primary btn-block">View Course</a>
+        </div>
+    </div>
+    {{/courses}}
+
+    {{^courses}}
+    <div class="no-courses-alert">
+        <div class="alert alert-info">
+            <i class="fa fa-info-circle"></i> No courses found in this category.
+        </div>
+    </div>
+    {{/courses}}
+</div>

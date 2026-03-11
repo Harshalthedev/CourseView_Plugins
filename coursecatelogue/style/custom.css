@@ -1,0 +1,127 @@
+/* Container logic */
+
+/* Container logic */
+.courseviewer-container {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important;
+    gap: 1.5rem;
+    padding: 10px;
+    width: 100%;
+}
+
+/* 1. Target the Sidebars/Drawers ONLY */
+/* We use more specific selectors so it doesn't leak into the dashboard */
+[data-region="blocks-column"] .courseviewer-container,
+#block-region-side-pre .courseviewer-container,
+#block-region-side-post .courseviewer-container {
+    grid-template-columns: 1fr !important;
+}
+
+/* 2. Target the Dashboard / Main Content Area */
+/* By using #region-main, we ensure the dashboard block gets 3 columns on desktop */
+@media (min-width: 992px) {
+    #region-main .courseviewer-container {
+        grid-template-columns: repeat(3, 1fr) !important;
+    }
+}
+
+/* 3. Responsive fix for smaller tablets */
+@media (max-width: 991px) and (min-width: 576px) {
+    #region-main .courseviewer-container {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}
+
+
+.cv-card {
+    background-color: green;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    /* background: #fff; */
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    /* Limit the width so it looks good in a sidebar */
+    max-width: 100%; 
+    width: 100%;
+    margin: 0 auto; 
+    height: 100%;
+    transition: transform 0.3s ease;
+}
+
+.cv-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* Image Handling */
+.cv-img-container {
+    width: 100%;
+    height: 160px;
+    background-color: #f0f0f0;
+}
+
+.cv-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cv-body {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Makes the body fill the card height */
+}
+
+.cv-body h5 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    color: #333;
+}
+
+/* This is the key component for alignment */
+.cv-content-pusher {
+    flex-grow: 1; /* This expands to push the button to the bottom */
+}
+
+.cv-text {
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 1rem;
+    /* Limit height and clamp text for systematic look */
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    line-height: 1.5;
+}
+
+/* Ensure the button is consistent */
+.btn-primary.btn-block {
+    width: 100%;
+    padding: 0.5rem;
+    font-weight: 600;
+}
+
+/* Category Filter Styling */
+#course-category-filter {
+    width: 100%;
+    max-width: 400px;
+    margin-bottom: 20px;
+    border-radius: 4px !important;
+}
+
+/* Ensure the "No courses" message takes up the full width of the grid */
+.no-courses-alert {
+    grid-column: 1 / -1; /* This makes the div span from the first to the last column */
+    width: 100%;
+    text-align: center;
+    padding: 20px;
+}
+
+.no-courses-alert .alert {
+    margin-bottom: 0;
+    font-weight: 500;
+}
