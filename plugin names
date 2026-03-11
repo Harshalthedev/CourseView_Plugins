@@ -1,0 +1,4 @@
+catalogue_trigger = block plugin
+course_api = local plugin
+coursecategory = filer plugin
+coursecatelogue = theme plugin
